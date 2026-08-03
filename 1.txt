@@ -1,3 +1,6 @@
-git add .
-git commit -m "注释内容"
+git add .        进入暂存区
+git commit -m "注释内容"   
 git log
+git reset --hard commitID     版本回退,前进
+git reflog            可以看到删除的文件
+.gitignore           不被git管理
