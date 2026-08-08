@@ -1,9 +1,20 @@
+##基础:
 git add .        进入暂存区
 git commit -m "注释内容"   
 git log
 
 git reset --hard <commitID>     版本回退,前进
-git checkout <commitID>   相当于"临时穿越回旧版本查看",随时执行 git checkout main 就能回到最新版本，所有提交记录完好无损
+git checkout <commitID>   相当于"临时穿越回旧版本查看",随时执行 git checkout master 就能回到最新版本，所有提交记录完好无损
 
 git reflog            可以看到删除的文件
 .gitignore           不被git管理
+
+
+##分支:
+git branch 分支名  (创建分支)
+git checkout 分支名  (切换分支)
+git checkout -b 分支名  (创建并切换到分支)
+
+在主分支上输入: git merge 分支名称  (将分支合并到主分支上)
+
+git branch -d 分支名(删除分支)
