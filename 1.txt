@@ -1,17 +1,42 @@
+## 第一次上传项目
+git init
+git add .
+git commit -m "说明"
+git remote add origin <地址>
+git push -u origin master
+## 以后上传
+git add .
+git commit -m "说明"
+git push
+
+## 第一次获取项目
+git clone <地址>
+## 以后同步
+git pull
+
+
 ##基础:
+git init
 git add .                                                     进入暂存区
 git commit -m "注释内容"   
 git log
 
+git diff                                                     查看工作区中尚未暂存的修改
+git diff --staged                                       查看暂存区与最近一次commit的区别
+
+git stash                                                   临时保存当前修改，使工作区恢复干净
+git stash pop                                            恢复最近一次stash的修改
+
 git reset --hard <commitID>                    版本回退,前进
 git checkout <commitID>                        相当于"临时穿越回旧版本查看",随时执行 git checkout master 就能回到最新版本，所有提交记录完好无损
 
-git reflog                                                  可以看到删除的文件
+git reflog                                                  查看 HEAD/分支的历史变动记录，可用于找回误操作丢失的提交
 .gitignore                                                 不被git管理
 
 
 ##分支:
 git branch <分支名>                                 (创建分支)
+git branch                                                (查看当前有哪些分支)
 git checkout <分支名>                             (切换分支)
 git checkout -b <分支名>                         (创建并切换到分支)
 
@@ -19,14 +44,18 @@ git checkout -b <分支名>                         (创建并切换到分支)
 
 git branch -d <分支名>                             (删除分支)
 
+
 ##远程仓库
 git remote add <仓库名> <远程仓库地址>       (关联远程仓库，默认名origin)
-git remote                                                      (查看当前关联的远程仓库)
+git remote                                                      (查看远程仓库名称)
+git remote -v                                                  (查看远程仓库名称 + 地址)
 
-git push <仓库名> master                               (一般的push)
+git push <仓库名> <分支名>                         （推送指定分支）
 git push -u ceshi master                               （告诉 Git：本地master分支以后默认推送到ceshi的master分支。以后不用:git push <仓库名> master .直接：git push即可）
 
 
+git clone 仓库地址                                             (第一次获取远程项目，克隆到本地)
+git pull                                                              (直接拉取)
+git fetch                                                           (获取远程最新提交，但不修改当前工作分支。git fetch + git merge ≈ git pull)
 
-git clone 仓库地址                                             (第一次pull,克隆到本地)
-git push
+
